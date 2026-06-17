@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quon（くおん）｜ 量子コンピューターを、いっしょに。</title>
+<meta name="description" content="量子コンピューターを、誇張せず・やさしく。物理学者くずれの探究者Quon（くおん）が、note・YouTube・Zennで量子の「いま」を一歩ずつ、いっしょに解説します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbfcfe; --paper2:#f1f5fa; --card:#ffffff;
+    --ink:#1f2a44; --ink-soft:#4a5573; --mut:#8893a8;
+    --navy:#243a6b; --navy2:#3450a0; --navy-soft:#5b76c4;
+    --accent:#4a63b8; --accent-soft:#aebde6; --tint:#eaf0fb;
+    --line:rgba(36,58,107,.12);
+    --ok:#2e9b73;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .en{font-family:'Outfit',sans-serif}
+  .round{font-family:'Zen Maru Gothic',sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  .hero{position:relative;min-height:96vh;display:flex;align-items:center;overflow:hidden;
+    background:linear-gradient(165deg,#ffffff 0%,#eef3fb 55%,#e4ecf8 100%)}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.5}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+  .hero-copy{max-width:540px}
+  .brand{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(3.6rem,12vw,6.4rem);letter-spacing:-.03em;line-height:.95;color:var(--navy)}
+  .brand .dot{color:var(--navy-soft)}
+  .brand-read{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:clamp(1rem,3vw,1.3rem);color:var(--accent);letter-spacing:.3em;margin-top:8px}
+  .tagline{font-size:clamp(1.15rem,3.6vw,1.6rem);font-weight:700;margin-top:30px;line-height:1.6;color:var(--ink)}
+  .tagline .hl{color:var(--navy2);position:relative;white-space:nowrap}
+  .tagline .hl::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.4em;background:var(--accent-soft);opacity:.45;z-index:-1;border-radius:3px}
+  .tagline-s{font-size:clamp(.9rem,2.5vw,1rem);color:var(--ink-soft);margin-top:18px;font-weight:400}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+  .char-frame{position:relative;width:min(380px,80vw);aspect-ratio:1/1;border-radius:32px;overflow:hidden;
+    background:linear-gradient(160deg,#fff,#eaf0fb);box-shadow:0 30px 70px -30px rgba(36,58,107,.4);border:1px solid var(--line)}
+  .char-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .char-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mut);text-align:center;gap:10px;padding:24px;font-size:.82rem;font-family:'Outfit',sans-serif}
+  .char-ph .blob{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#cdd9f2);box-shadow:inset 0 4px 20px rgba(36,58,107,.12)}
+  .float-badge{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-family:'Outfit';font-size:.8rem;font-weight:600;color:var(--navy2);box-shadow:0 8px 24px -10px rgba(36,58,107,.35)}
+  .fb1{top:8%;left:-6%;animation:fl1 5s ease-in-out infinite}
+  .fb2{bottom:12%;right:-4%;animation:fl1 6s ease-in-out infinite .8s}
+  @keyframes fl1{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--mut);font-size:11px;letter-spacing:.2em;font-family:'Outfit';animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:40px;font-weight:700;font-size:.98rem;font-family:'Zen Maru Gothic',sans-serif;transition:transform .25s,box-shadow .25s}
+  .btn-primary{background:linear-gradient(100deg,var(--navy2),var(--accent));color:#fff;box-shadow:0 12px 30px -10px rgba(52,80,160,.55)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px rgba(52,80,160,.7)}
+  .btn-ghost{background:var(--card);color:var(--navy2);border:1px solid var(--line)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--accent-soft)}
+
+  section{position:relative;z-index:2}
+  .band{padding:100px 0}
+  .eyebrow{font-family:'Outfit',sans-serif;font-size:.76rem;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .h2{font-size:clamp(1.55rem,4.6vw,2.3rem);font-weight:900;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+  .h2 .accent{color:var(--navy2)}
+  .lead{color:var(--ink-soft);font-size:1.02rem;margin-top:20px;max-width:640px}
+  .lead.center{margin-inline:auto;text-align:center}
+
+  .about .h2{text-align:center}
+  .creed{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .creed-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;transition:transform .3s,box-shadow .3s}
+  .creed-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px -22px rgba(36,58,107,.4)}
+  .creed-icon{width:46px;height:46px;border-radius:13px;background:var(--tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .creed-icon svg{width:24px;height:24px;stroke:var(--navy2);fill:none;stroke-width:1.8}
+  .creed-card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px;font-family:'Zen Maru Gothic',sans-serif}
+  .creed-card p{font-size:.92rem;color:var(--ink-soft);line-height:1.8}
+
+  .media{background:var(--paper2)}
+  .media-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .mcard{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .mcard:hover{transform:translateY(-6px);box-shadow:0 22px 48px -22px rgba(36,58,107,.4)}
+  .mcard .tagk{font-family:'Outfit';font-size:.72rem;letter-spacing:.16em;color:var(--mut);font-weight:600}
+  .mcard h3{font-size:1.3rem;font-weight:700;margin:6px 0 10px;font-family:'Outfit',sans-serif;color:var(--navy)}
+  .mcard p{font-size:.9rem;color:var(--ink-soft);line-height:1.75}
+  .mcard .go{display:inline-block;margin-top:16px;font-size:.84rem;color:var(--accent);font-weight:600;font-family:'Zen Maru Gothic'}
+  .mcard .go::after{content:" →";transition:margin .25s}
+  .mcard:hover .go::after{margin-left:5px}
+  .mcard .stripe{position:absolute;top:0;left:0;right:0;height:4px}
+  .mcard.note .stripe{background:#16b89e} .mcard.youtube .stripe{background:#e0556b} .mcard.zenn .stripe{background:var(--accent)}
+
+  .course-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:46px;align-items:start}
+  .toc{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 16px 40px -28px rgba(36,58,107,.4)}
+  .toc-row{display:flex;align-items:center;gap:15px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:.94rem}
+  .toc-row:last-child{border-bottom:none}
+  .toc-row .ch{font-family:'Outfit';font-size:.78rem;color:var(--accent);width:28px;flex-shrink:0;font-weight:600}
+  .toc-row .free{margin-left:auto;font-family:'Outfit';font-size:.64rem;padding:2px 9px;border-radius:20px;flex-shrink:0;font-weight:600}
+  .toc-row .free.y{background:rgba(46,155,115,.14);color:var(--ok)}
+  .toc-row .free.n{background:var(--tint);color:var(--mut)}
+  .toc-row.locked{color:var(--mut)}
+  .pricetag{margin-top:24px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--tint)}
+  .pricetag .pt-l{font-size:.82rem;color:var(--ink-soft)}
+  .pricetag .pt-p{font-size:1.5rem;font-weight:700;font-family:'Outfit',sans-serif;color:var(--navy2);margin-top:2px}
+  .pricetag .pt-n{font-size:.76rem;color:var(--mut);margin-top:6px}
+
+  .cta{text-align:center;padding:110px 0;background:linear-gradient(165deg,#eef3fb,#e2ebf8)}
+  .cta .h2{margin-bottom:28px}
+  .cta-sns{margin-top:30px;display:flex;gap:24px;justify-content:center;font-family:'Outfit';font-size:.86rem;color:var(--ink-soft)}
+  .cta-sns a{transition:color .2s}.cta-sns a:hover{color:var(--navy2)}
+
+  footer{padding:38px 0;text-align:center;background:var(--paper)}
+  footer .fb{font-family:'Outfit';font-weight:700;font-size:1.3rem;color:var(--navy)}
+  footer p{font-family:'Outfit';font-size:.72rem;color:var(--mut);margin-top:10px;line-height:1.9}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero-copy{max-width:none;margin-inline:auto}
+    .hero-cta{justify-content:center}
+    .hero-visual{order:-1;margin-bottom:10px}
+    .creed,.media-cards{grid-template-columns:1fr}
+    .course-grid{grid-template-columns:1fr;gap:28px}
+    .band{padding:74px 0}
+    .tagline .hl{white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll-cue,.fb1,.fb2{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="wave"></canvas>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="brand en">Quon<span class="dot">.</span></div>
+      <div class="brand-read round">く お ん</div>
+      <div class="tagline">量子コンピューターを、<br><span class="hl">いっしょに。</span></div>
+      <p class="tagline-s">むずかしいことを、やさしく。でも、ごまかさずに。<br>その手前の「ちゃんとわかる」を、一歩ずつ。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://www.youtube.com/@quon-quantum" target="_blank" rel="noopener" data-edit="youtube-url">▶ YouTubeで見はじめる</a>
+        <a class="btn btn-ghost" href="#media">3つの場所を見る</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="char-frame">
+        <img src="images/quon.png" alt="Quon（くおん）" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="char-ph" style="display:none">
+          <div class="blob"></div>
+          <div>ここに Quon のキャラ画像<br>（images/quon.png）</div>
+        </div>
+      </div>
+      <div class="float-badge fb1">|0⟩</div>
+      <div class="float-badge fb2">|1⟩</div>
+    </div>
+  </div>
+  <div class="scroll-cue en">SCROLL</div>
+</header>
+
+<section class="band about">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="text-align:center">who is Quon</div>
+    <h2 class="h2 reveal">量子を、<span class="accent">わかりやすく</span>。<br>でも、ごまかさない。</h2>
+    <p class="lead center reveal">Quon（くおん）は、量子コンピューターを解説する探究者です。中身は、物理で博士号をとって、いまは民間で量子に関わっている人間。むずかしいことを、むずかしいまま放り投げない。けれど、わかりやすさのために嘘もつかない。その境目を、ていねいに歩いていきます。</p>
+    <div class="creed">
+      <div class="creed-card reveal">
+        <div class="creed-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14" stroke-linecap="round"/></svg></div>
+        <h3>煽らない</h3>
+        <p>「量子で世界が一変する」と急がせない。できることと、できないこと。その境界線を、フラットに伝えます。</p>
+      </div>
+      <div class="creed-card reveal">
+        <div class="creed-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round"/></svg></div>
+        <h3>原理から</h3>
+        <p>暗記ではなく「なぜそうなるのか」を、比喩と直感で。物理屋の、下まで掘るクセを活かして。</p>
+      </div>
+      <div class="creed-card reveal">
+        <div class="creed-icon"><svg viewBox="0 0 24 24"><path d="M8 13a3 3 0 100-6 3 3 0 000 6zM16 13a3 3 0 100-6M4 19c0-2.2 1.8-4 4-4s4 1.8 4 4M14 15c2.2 0 4 1.8 4 4" stroke-linecap="round"/></svg></div>
+        <h3>いっしょに</h3>
+        <p>先生ぶらない。まだ誰も答えを知らない分野を、相棒として、同じ目線で一歩ずつ進みます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band media" id="media">
+  <div class="wrap">
+    <div class="eyebrow reveal">where to find</div>
+    <h2 class="h2 reveal">3つの場所で、<span class="accent">発信中</span>。</h2>
+    <div class="media-cards">
+      <a class="mcard note reveal" href="https://note.com/quon_quantum" target="_blank" rel="noopener" data-edit="note-url">
+        <div class="stripe"></div>
+        <div class="tagk">READ / note</div>
+        <h3>note</h3>
+        <p>量子の「いま」を、読み物として。じっくり考えたい人へ。深掘りと内省はこちら。</p>
+        <span class="go">記事を読む</span>
+      </a>
+      <a class="mcard youtube reveal" href="https://www.youtube.com/@quon-quantum" target="_blank" rel="noopener" data-edit="youtube-url">
+        <div class="stripe"></div>
+        <div class="tagk">WATCH / YouTube</div>
+        <h3>YouTube</h3>
+        <p>Quonが声で語る解説動画。通勤・スキマ時間に、ながらでも。入口はここから。</p>
+        <span class="go">動画を見る</span>
+      </a>
+      <a class="mcard zenn reveal" href="https://zenn.dev/quon_quantum" target="_blank" rel="noopener" data-edit="zenn-url">
+        <div class="stripe"></div>
+        <div class="tagk">LEARN / Zenn</div>
+        <h3>Zenn</h3>
+        <p>体系的に学びたい人のための教材。手を動かして身につける、量子の入門コース。</p>
+        <span class="go">教材で学ぶ</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band course">
+  <div class="wrap">
+    <div class="course-grid">
+      <div class="course-copy">
+        <div class="eyebrow reveal">textbook</div>
+        <h2 class="h2 reveal">入門コース、<br><span class="accent">教科書一冊ぶん</span>。</h2>
+        <p class="lead reveal">量子ビットから誤り訂正まで。バラバラの知識ではなく、一本の物語として量子コンピューターを理解する全7章。最初の数章はためし読みできます。</p>
+        <div class="pricetag reveal">
+          <div class="pt-l">入門コース（全7章）</div>
+          <div class="pt-p en">¥2,980 <span style="font-size:.9rem;color:var(--ink-soft)">前後を予定</span></div>
+          <div class="pt-n">※ Chapter 1〜2 は無料公開予定。Zennにて販売。</div>
+        </div>
+      </div>
+      <div class="toc reveal">
+        <div class="toc-row"><span class="ch en">01</span><span>量子ビットとは何か</span><span class="free y en">FREE</span></div>
+        <div class="toc-row"><span class="ch en">02</span><span>量子の「測定」と確率</span><span class="free y en">FREE</span></div>
+        <div class="toc-row locked"><span class="ch en">03</span><span>量子もつれとは</span><span class="free n en">LOCK</span></div>
+        <div class="toc-row locked"><span class="ch en">04</span><span>量子ゲートと量子回路</span><span class="free n en">LOCK</span></div>
+        <div class="toc-row locked"><span class="ch en">05</span><span>代表的な量子アルゴリズム</span><span class="free n en">LOCK</span></div>
+        <div class="toc-row locked"><span class="ch en">06</span><span>なぜ量子ビットは壊れやすいのか</span><span class="free n en">LOCK</span></div>
+        <div class="toc-row locked"><span class="ch en">07</span><span>誤り訂正と量子の未来</span><span class="free n en">LOCK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="text-align:center">join the journey</div>
+    <h2 class="h2 reveal">量子の夜明けを、<br><span class="accent">いっしょに見にいこう。</span></h2>
+    <a class="btn btn-primary round reveal" href="https://www.youtube.com/@quon-quantum" target="_blank" rel="noopener" data-edit="youtube-url">▶ YouTubeで見はじめる</a>
+    <div class="cta-sns reveal">
+      <a href="https://x.com/quon_quantum" target="_blank" rel="noopener" data-edit="x-url">X / @quon_quantum</a>
+      <a href="https://note.com/quon_quantum" target="_blank" rel="noopener" data-edit="note-url">note</a>
+      <a href="https://zenn.dev/quon_quantum" target="_blank" rel="noopener" data-edit="zenn-url">Zenn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fb en">Quon<span style="color:var(--navy-soft)">.</span></div>
+  <p>quantum × you — 量子コンピューターを、いっしょに。<br>© 2026 Quon. Built on GitHub Pages.</p>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('wave'); if(!c) return;
+  const x=c.getContext('2d'); let w,h,t=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;}
+  size();addEventListener('resize',size);
+  const waves=[{a:30,f:.0040,s:.013,c:'rgba(52,80,160,.16)'},{a:42,f:.0030,s:.010,c:'rgba(74,99,184,.14)'},{a:24,f:.0056,s:.018,c:'rgba(91,118,196,.13)'}];
+  function draw(){
+    x.clearRect(0,0,w,h); const mid=h*0.62;
+    waves.forEach((wv,i)=>{
+      x.beginPath();
+      for(let px=0;px<=w;px+=6*devicePixelRatio){
+        const y=mid+Math.sin(px*wv.f+t*wv.s*60+i)*wv.a*devicePixelRatio*Math.sin(px*0.0008+t*0.01);
+        px===0?x.moveTo(px,y):x.lineTo(px,y);
+      }
+      x.strokeStyle=wv.c;x.lineWidth=2*devicePixelRatio;x.stroke();
+    });
+    t+=1;if(!reduce)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+(function(){
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.16});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.08)+'s';io.observe(el);});
+})();
+</script>
+</body>
+</html>
